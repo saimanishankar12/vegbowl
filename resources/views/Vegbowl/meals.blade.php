@@ -1,178 +1,180 @@
 @extends('Layouts.app')
+
 @section('title','Vegbowl | Meals')
+
 @section('content')
-    <!-- =============================== HERO SECTION =============================== -->
- <link rel="stylesheet" href="{{asset('css/meals.css')}}">
-    <section class="hero-header">
-        <div class="container">
-            <div class="row align-items-center">
 
-                <!-- LEFT SIDE -->
-                <div class="col-lg-6 hero-text">
-                    <h1 class="small-title">Meals Page</h1>
-                    <p>The point of using Lorem Ipsum is that it has <br>a more-or-less normal distribution</p>
-                </div>
+<link rel="stylesheet" href="{{ asset('css/meals.css') }}">
 
-                <!-- RIGHT SIDE IMAGES -->
-                <div class="col-lg-6 hero-image-column">
-                    <div class="hero-images">
-                        <div class="img-box">
-                            <img src="img/meals.png" class="full-banner" alt="">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ================= HERO SECTION ================= -->
+<section class="hero-header">
+    <div class="container">
+        <div class="row align-items-center">
 
-    <!----book now----->
-
-    <div class="meal-section container">
-        <div class="swiper mealSwiper">
-            <div class="swiper-wrapper">
-                <!-- Monthly Box -->
-                <div class="swiper-slide">
-                    <div class="meal-card">
-                        <img src="img/m1.png" alt="Monthly Box">
-                        <h3 class="meal-title">Monthly<br>Meal Box</h3>
-                        <ul class="meal-details">
-                            <li><b>Curries</b> <br> 2</li>
-                            <li><b>White Rice</b> <br> 500gms</li>
-                            <li><b>Pulka</b> <br> 2</li>
-                            <li>Rasam / Sambar</li>
-                            <li>Pickle / Papad</li>
-                        </ul>
-                        <a href="{{route('menu')}}" class="book-btn">📦 Book Now</a>
-                    </div>
-                </div>
-
-                <!-- Weekly Box -->
-                <div class="swiper-slide">
-                    <div class="meal-card">
-                        <img src="img/m2.png" alt="Weekly Box">
-                        <h3 class="meal-title">Weekly<br>Meal Box</h3>
-                        <ul class="meal-details">
-                            <li><b>Curries</b> <br> 2</li>
-                            <li><b>White Rice</b> <br> 500gms</li>
-                            <li><b>Pulka</b> <br> 2</li>
-                            <li>Rasam / Sambar</li>
-                            <li>Pickle / Papad</li>
-                        </ul>
-                        <a href="{{route('menu')}}" class="book-btn">📦 Book Now</a>
-                    </div>
-                </div>
-
-                <!-- Weekend Box -->
-                <div class="swiper-slide">
-                    <div class="meal-card">
-                        <img src="img/m4.png" alt="Weekend Box">
-                        <h3 class="meal-title">Old People<br>Meal Box</h3>
-                        <ul class="meal-details">
-                            <li><b>Curries</b> <br> 2</li>
-                            <li><b>Biryani / White Rice</b> <br> 500gms</li>
-                            <li><b>Pulka</b> <br> 2</li>
-                            <li>Rasam / Sambar</li>
-                            <li>Pickle / Papad</li>
-                        </ul>
-                        <a href="{{route('menu')}}" class="book-btn">📦 Book Now</a>
-                    </div>
-                </div>
-
-                <!-- Snacks Box -->
-                <div class="swiper-slide">
-                    <div class="meal-card">
-                        <img src="img/m4.png" alt="Weekend Box">
-                        <h3 class="meal-title">Snacks<br>Meal Box</h3>
-                        <ul class="meal-details">
-                            <li><b>samosa</b> <br> 2</li>
-                            <li><b>veg puff</b> <br> 500gms</li>
-                            <li><b>Pulka</b> <br> 2</li>
-                            <li>Rasam / Sambar</li>
-                            <li>Pickle / Papad</li>
-                        </ul>
-                        <a href="{{route('menu')}}" class="book-btn">📦 Book Now</a>
-                    </div>
-                </div>
+            <div class="col-lg-6 hero-text">
+                <h1 class="small-title">Meals Page</h1>
+                <p>The point of using Lorem Ipsum is that it has <br>a more-or-less normal distribution</p>
             </div>
 
-            <!-- Swiper Pagination -->
+            <div class="col-lg-6 hero-image-column">
+                <img src="{{ asset('img/meals.png') }}" class="full-banner" alt="">
+            </div>
 
-            <div class="swiper-pagination"></div>
-
-            <!-- Swiper Navigation -->
-
-            <div class="swiper-button-next"></div>
-            <div class="swiper-button-prev"></div>
         </div>
     </div>
+</section>
 
+<!-- ================= MEALS SECTION ================= -->
+<div class="meal-section container">
 
+    <div class="meal-carousel-wrapper">
+        <div class="meal-cards-track" id="mealTrack">
 
+            <!-- Monthly -->
+            <div class="meal-card">
+                <img src="{{ asset('img/m1.png') }}">
+                <h3 class="meal-title">Monthly<br>Meal Box</h3>
+                <ul class="meal-details">
+                    <li><b>Curries</b><br>2</li>
+                    <li><b>White Rice</b><br>500gms</li>
+                    <li><b>Pulka</b><br>2</li>
+                    <li>Rasam / Sambar</li>
+                    <li>Pickle / Papad</li>
+                </ul>
+                <a href="javascript:void(0)" class="book-btn" onclick="selectPlan('Monthly')">
+                    📦 Book Now
+                </a>
+            </div>
 
-    <!-- =============================== PICKLES BANNER =============================== -->
-    <section class="pickles-banner">
-        <div class="container banner-inner">
+            <!-- Weekly -->
+            <div class="meal-card">
+                <img src="{{ asset('img/m2.png') }}">
+                <h3 class="meal-title">Weekly<br>Meal Box</h3>
+                <ul class="meal-details">
+                    <li><b>Curries</b><br>2</li>
+                    <li><b>White Rice</b><br>500gms</li>
+                    <li><b>Pulka</b><br>2</li>
+                    <li>Rasam / Sambar</li>
+                    <li>Pickle / Papad</li>
+                </ul>
+                <a href="javascript:void(0)" class="book-btn" onclick="selectPlan('Weekly')">
+                    📦 Book Now
+                </a>
+            </div>
 
-            <div class="banner-content">
-                <h3 class="banner-title">
-                    Our Authentic <br>Traditional Pickles
-                </h3>
+            <!-- Old People -->
+            <div class="meal-card">
+                <img src="{{ asset('img/m4.png') }}">
+                <h3 class="meal-title">Old People<br>Meal Box</h3>
+                <ul class="meal-details">
+                    <li><b>Curries</b><br>2</li>
+                    <li><b>Biryani / White Rice</b><br>500gms</li>
+                    <li><b>Pulka</b><br>2</li>
+                    <li>Rasam / Sambar</li>
+                    <li>Pickle / Papad</li>
+                </ul>
+                <a href="javascript:void(0)" class="book-btn" onclick="selectPlan('Old People')">
+                    📦 Book Now
+                </a>
+            </div>
 
-                <a href="#" class="btn btn-shop-now">
-                    <i class="fas fa-shopping-cart text-white me-2"></i> Shop Now
+            <!-- Snacks -->
+            <div class="meal-card">
+                <img src="{{ asset('img/m4.png') }}">
+                <h3 class="meal-title">Snacks<br>Meal Box</h3>
+                <ul class="meal-details">
+                    <li><b>Samosa</b><br>2</li>
+                    <li><b>Veg Puff</b><br>500gms</li>
+                    <li><b>Pulka</b><br>2</li>
+                    <li>Rasam / Sambar</li>
+                    <li>Pickle / Papad</li>
+                </ul>
+                <a href="javascript:void(0)" class="book-btn" onclick="selectPlan('Snacks')">
+                    📦 Book Now
                 </a>
             </div>
 
         </div>
+    </div>
+</div>
 
-        <div class="banner-separator"></div>
-    </section>
+<!-- ================= JS ================= -->
+<script>
+/* =========================================================
+   FIXED: SAVE PLAN WITH plan_key (THIS WAS MISSING)
+   ========================================================= */
+function selectPlan(planName) {
 
+    let planKey = '';
 
+    if (planName === 'Monthly') planKey = 'monthly';
+    if (planName === 'Weekly') planKey = 'weekly';
+    if (planName === 'Old People') planKey = 'old_people';
+    if (planName === 'Snacks') planKey = 'snacks';
 
+    const existingContext =
+        JSON.parse(localStorage.getItem('vegBowlContext')) || {};
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    // Clear previous menu ONLY if plan changes
+    if (existingContext.plan_key && existingContext.plan_key !== planKey) {
+        localStorage.removeItem('vegBowlMenuV3');
+    }
 
-    <!-- Initialize Swiper -->
-    <script>
-        var swiper = new Swiper(".mealSwiper", {
-            slidesPerView: 1,
-            spaceBetween: 20,
-            loop: true,
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
-            breakpoints: {
-                640: {
-                    slidesPerView: 1,
-                    spaceBetween: 20,
-                },
-                768: {
-                    slidesPerView: 2,
-                    spaceBetween: 30,
-                },
-                1024: {
-                    slidesPerView: 4,
-                    spaceBetween: 30,
-                },
-            },
-        });
+    const context = {
+        plan: planName,        // display purpose
+        plan_key: planKey,     // logic purpose (VERY IMPORTANT)
+        month: new Date().toLocaleString('default', { month: 'long' })
+    };
 
-        // Save plan selection to localStorage
-        document.querySelectorAll('.book-btn').forEach(btn => {
-            btn.addEventListener('click', function (e) {
-                const planName = this.closest('.meal-card').querySelector('.meal-title').innerText.replace('<br>', ' ').trim();
-                let context = JSON.parse(localStorage.getItem('vegBowlContext')) || {};
-                context.plan = planName;
-                localStorage.setItem('vegBowlContext', JSON.stringify(context));
-            });
-        });
-    </script>
+    localStorage.setItem('vegBowlContext', JSON.stringify(context));
+
+    window.location.href = "{{ route('menu') }}";
+}
+
+/* ================= CAROUSEL (UNCHANGED) ================= */
+let currentIndex = 0;
+let autoSlideInterval = null;
+
+function getVisibleCards() {
+    if (window.innerWidth >= 1024) return 4;
+    if (window.innerWidth >= 768) return 2;
+    return 1;
+}
+
+function slideMeals(direction) {
+    const track = document.getElementById("mealTrack");
+    if (!track) return;
+
+    const cardWidth = track.children[0].offsetWidth + 30;
+    const visibleCards = getVisibleCards();
+    const maxIndex = track.children.length - visibleCards;
+
+    currentIndex += direction;
+
+    if (currentIndex > maxIndex) currentIndex = 0;
+    if (currentIndex < 0) currentIndex = maxIndex;
+
+    track.style.transform =
+        `translateX(-${currentIndex * cardWidth}px)`;
+}
+
+function startMobileAutoScroll() {
+    if (window.innerWidth <= 576) {
+        if (!autoSlideInterval) {
+            autoSlideInterval = setInterval(() => {
+                slideMeals(1);
+            }, 2500);
+        }
+    } else {
+        clearInterval(autoSlideInterval);
+        autoSlideInterval = null;
+        currentIndex = 0;
+        document.getElementById("mealTrack").style.transform = "translateX(0)";
+    }
+}
+
+window.addEventListener("load", startMobileAutoScroll);
+window.addEventListener("resize", startMobileAutoScroll);
+</script>
+
 @endsection

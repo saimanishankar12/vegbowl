@@ -903,3 +903,17 @@
     padding: 10px 25px;
     border-radius: 10px;
 }
+/* shipping addres styling */
+/* Make form invisible in layout */
+.address-container form {
+    display: contents;
+}
+
+/* Error messages */
+.error {
+    color: #e74c3c;
+    font-size: 12px;
+    display: block;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}

@@ -13,6 +13,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{asset('css/style.css')}}">
+    <link rel="icon" href="img/logo.png">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -62,7 +63,7 @@
                     <li class="nav-item"><a class="nav-link" href="{{route('catering')}}">Catering</a></li>
 
                     <li class="nav-item"><a class="nav-link" href="{{route('contact')}}">Contact Us</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{route('login')}}">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{route('user.login')}}">Login</a></li>
 
                     <li class="nav-item ms-lg-3">
                         <a class="pickles-btn" href="#">
@@ -87,12 +88,17 @@
      </main>
    
     <!-- =============================== NEWSLETTER =============================== -->
-    <section class="newsletter-wrapper">
-        @if(session('success'))
-    <div class="alert alert-success text-center mb-3">
-        {{ session('success') }}
+     <section class="newsletter-wrapper">
+      @if(session('success'))
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="alert alert-success text-center py-2">
+                {{ session('success') }}
+            </div>
+        </div>
     </div>
-      @endif
+@endif
+
         <div class="container newsletter-box">
             <h4 class="text-start mb-0">Email<br>News Letter</h4>
 
@@ -117,8 +123,8 @@
            name="news_name" 
            class="form-control" 
            placeholder="Name"
-           value="{{ old('news_name') }}">
-
+           value="{{ old('news_name') }}" required>
+            
     @error('news_name')
         <small class="text-danger">{{ $message }}</small>
     @enderror
@@ -127,7 +133,7 @@
            name="news_contact" 
            class="form-control" 
            placeholder="Email / Phone Number"
-           value="{{ old('news_contact') }}">
+           value="{{ old('news_contact') }}" required>
 
     @error('news_contact')
         <small class="text-danger">{{ $message }}</small>

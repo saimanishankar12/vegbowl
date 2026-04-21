@@ -304,3 +304,16 @@ body {
 .submit-btn:hover {
   background: #2C6022;
 }
+/* Day header (Day + Date side by side) */
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Date beside day */
+.day-date {
+  font-size: 13px;
+  font-weight: 500;
+  color: #777;
+}

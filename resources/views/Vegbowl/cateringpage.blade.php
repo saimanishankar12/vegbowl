@@ -51,14 +51,14 @@
     <form method="POST" action="{{ route('corporate-catering.store') }}">
         @csrf
 
-        {{-- Success message --}}
+        <!-- {{-- Success message --}}
         @if(session('success'))
             <p style="color: green;">{{ session('success') }}</p>
-        @endif
+        @endif -->
 
         <div class="input-group full-width">
             <input type="text" name="names" placeholder="Name"
-                   value="{{ old('names') }}" >
+                   value="{{ old('names') }}" required >
             @error('names')
                 <small style="color:red">{{ $message }}</small>
             @enderror
@@ -67,7 +67,7 @@
         <div class="row">
             <div class="input-group half-width">
                 <input type="email" name="email" placeholder="Email"
-                       value="{{ old('email') }}">
+                       value="{{ old('email') }}" required>
                 <span class="icon"><img src="img/i7.gif" alt="email"></span>
                 @error('email')
                     <small style="color:red">{{ $message }}</small>
@@ -76,7 +76,7 @@
 
             <div class="input-group half-width">
                 <input type="tel" name="phone" placeholder="Phone Number"
-                       value="{{ old('phone') }}">
+                       value="{{ old('phone') }}" required>
                 <span class="icon"><img src="img/i4.gif" alt="phone"></span>
                 @error('phone')
                     <small style="color:red">{{ $message }}</small>
@@ -89,7 +89,7 @@
                 <input type="text" name="date" placeholder="Date"
                        onfocus="this.type='date'"
                        onblur="this.type='text'"
-                       value="{{ old('date') }}" >
+                       value="{{ old('date') }}" required>
                 <span class="icon"><img src="img/i5.gif" alt="calendar"></span>
                 @error('date')
                     <small style="color:red">{{ $message }}</small>
@@ -100,7 +100,7 @@
                 <input type="text" name="time" placeholder="Time"
                        onfocus="this.type='time'"
                        onblur="this.type='text'"
-                       value="{{ old('time') }}" >
+                       value="{{ old('time') }}" required >
                 <span class="icon"><img src="img/i3.gif" alt="clock"></span>
                 @error('time')
                     <small style="color:red">{{ $message }}</small>
@@ -110,7 +110,7 @@
 
         <div class="row">
             <div class="select-group half-width">
-                <select name="price_range" >
+                <select name="price_range" required >
                     <option value="" disabled selected hidden>Price Range</option>
                     <option value="Low" {{ old('price_range')=='Low'?'selected':'' }}>Low</option>
                     <option value="Medium" {{ old('price_range')=='Medium'?'selected':'' }}>Medium</option>
@@ -123,7 +123,7 @@
             </div>
 
             <div class="select-group half-width">
-                <select name="quantity" >
+                <select name="quantity" required>
                     <option value="" disabled selected hidden>Quantity</option>
                     <option value="1" {{ old('quantity')=='1'?'selected':'' }}>1</option>
                     <option value="2" {{ old('quantity')=='2'?'selected':'' }}>2</option>
@@ -162,13 +162,13 @@
         <form method="POST" action="{{ route('event-catering.store') }}">
             @csrf
 
-            {{-- Success message --}}
+            <!-- {{-- Success message --}}
             @if(session('success_event'))
                 <p style="color: green;">{{ session('success_event') }}</p>
-            @endif
+            @endif -->
 
             <div class="input-group full-width">
-                <input type="text" name="event_name" placeholder="Name" value="{{ old('event_name') }}">
+                <input type="text" name="event_name" placeholder="Name" value="{{ old('event_name') }}" required>
                 @error('event_name')
                     <small style="color:red">{{ $message }}</small>
                 @enderror
@@ -176,7 +176,7 @@
 
             <div class="row">
                 <div class="input-group half-width">
-                    <input type="email" name="event_email" placeholder="Email" value="{{ old('event_email') }}">
+                    <input type="email" name="event_email" placeholder="Email" value="{{ old('event_email') }}" required>
                     <span class="icon"><img src="img/i7.gif" alt="email"></span>
                     @error('event_email')
                         <small style="color:red">{{ $message }}</small>
@@ -184,7 +184,7 @@
                 </div>
 
                 <div class="input-group half-width">
-                    <input type="tel" name="event_phone" placeholder="Phone Number" value="{{ old('event_phone') }}">
+                    <input type="tel" name="event_phone" placeholder="Phone Number" value="{{ old('event_phone') }}" required>
                     <span class="icon"><img src="img/i4.gif" alt="phone"></span>
                     @error('event_phone')
                         <small style="color:red">{{ $message }}</small>
@@ -193,7 +193,7 @@
             </div>
 
             <div class="select-group full-width">
-                <select name="event_type">
+                <select name="event_type" required>
                     <option value="" disabled selected hidden>Event Type</option>
                     <option value="Wedding" {{ old('event_type')=='Wedding'?'selected':'' }}>Wedding</option>
                     <option value="Birthday" {{ old('event_type')=='Birthday'?'selected':'' }}>Birthday Party</option>
@@ -212,7 +212,8 @@
                     <input type="text" name="event_date" placeholder="Date"
                         onfocus="this.type='date'"
                         onblur="this.type='text'"
-                        value="{{ old('event_date') }}">
+                        value="{{ old('event_date') }}"
+                        required>
                     <span class="icon"><img src="img/i5.gif" alt="calendar"></span>
                     @error('event_date')
                         <small style="color:red">{{ $message }}</small>
@@ -222,7 +223,8 @@
                     <input type="text" name="event_time" placeholder="Time"
                         onfocus="this.type='time'"
                         onblur="this.type='text'"
-                        value="{{ old('event_time') }}">
+                        value="{{ old('event_time') }}"
+                        required>
                     <span class="icon"><img src="img/i3.gif" alt="clock"></span>
                     @error('event_time')
                         <small style="color:red">{{ $message }}</small>
@@ -232,7 +234,7 @@
 
             <div class="row">
                 <div class="select-group half-width">
-                    <select name="event_price_range">
+                    <select name="event_price_range" required>
                         <option value="" disabled selected hidden>Price Range</option>
                         <option value="Low" {{ old('event_price_range')=='Low'?'selected':'' }}>Low</option>
                         <option value="Medium" {{ old('event_price_range')=='Medium'?'selected':'' }}>Medium</option>
@@ -245,7 +247,7 @@
                 </div>
 
                 <div class="select-group half-width">
-                    <select name="event_quantity">
+                    <select name="event_quantity" required>
                         <option value="" disabled selected hidden>Quantity</option>
                         <option value="1" {{ old('event_quantity')=='1'?'selected':'' }}>1</option>
                         <option value="2" {{ old('event_quantity')=='2'?'selected':'' }}>2</option>

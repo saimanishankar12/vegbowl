@@ -21,7 +21,7 @@ return new class extends Migration
         $table->time('time');
         $table->string('price_range');
         $table->string('quantity');
-            $table->timestamps();
+         $table->timestamps();
         });
     }
 

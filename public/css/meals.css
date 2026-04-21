@@ -373,7 +373,7 @@ body {
         /* Meal Cards */
         .meal-card {
             max-width: 100%;
-            margin: 20px auto;
+            margin: 50px auto;
         }
 
         .meal-section .swiper-slide {
@@ -544,4 +544,172 @@ hr {
     /* 🔥 IMPORTANT */
 
     background-color: #f1ebe4;
+}
+
+/* ================= STATIC CAROUSEL DOTS ================= */
+
+/* .meal-cards-row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+} */
+
+/* Dots container */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+/* Dots */
+.carousel-dots .dot {
+    width: 8px;
+    height: 8px;
+    background-color: #cfcfcf;
+    border-radius: 50%;
+    margin: 0 6px;
+}
+
+/* Active dot */
+.carousel-dots .dot.active {
+    background-color: #058109;
+    transform: scale(1.3);
+}
+/* ================= MEALS CAROUSEL (DESIGN SAFE) ================= */
+
+.meal-carousel-wrapper {
+    overflow: hidden;
+    width: 100%;
+}
+
+/* Track holds cards */
+.meal-cards-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 30px;
+    transition: transform 0.5s ease;
+}
+
+/* Exactly 4 cards visible */
+@media (min-width: 1024px) {
+    .meal-cards-track {
+        grid-auto-columns: calc((100% - 90px) / 4);
+    }
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+    .meal-cards-track {
+        grid-auto-columns: calc((100% - 30px) / 2);
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .meal-cards-track {
+        grid-auto-columns: 100%;
+    }
+}
+
+/* ================= ARROWS ================= */
+
+/* .carousel-arrows {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.carousel-arrows .arrow {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #058109;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.carousel-arrows .arrow:hover {
+    background: #058109;
+    color: #fff;
+} */
+/* ================= CAROUSEL DOTS ONLY ================= */
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 35px;
+}
+
+.carousel-dots .dot {
+    width: 8px;
+    height: 8px;
+    background-color: #cfcfcf;
+    border-radius: 50%;
+    margin: 0 6px;
+    transition: 0.3s;
+}
+
+.carousel-dots .dot.active {
+    background-color: #058109;
+    transform: scale(1.3);
+}
+/* ================= BOTTOM ARROW CAROUSEL ================= */
+
+.meal-carousel-wrapper {
+    overflow: hidden;
+    width: 100%;
+}
+
+/* Horizontal track */
+.meal-cards-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 90px) / 4); /* 4 cards */
+    gap: 30px;
+    transition: transform 0.5s ease;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+    .meal-cards-track {
+        grid-auto-columns: calc((100% - 30px) / 2);
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .meal-cards-track {
+        grid-auto-columns: 100%;
+    }
+}
+
+/* Bottom arrows */
+.carousel-bottom-arrows {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.carousel-bottom-arrows button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #058109;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.carousel-bottom-arrows button:hover {
+    background: #058109;
+    color: #fff;
 }

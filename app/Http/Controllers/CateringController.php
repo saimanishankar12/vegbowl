@@ -11,7 +11,7 @@ class CateringController extends Controller
     public function storeCorporate(Request $request)
     {
         $request->validate([
-            'names' => 'required|string|max:255',
+            'names' => 'required|regex:/^[A-Za-z]+$/|max:255',
             'email' => 'nullable|email|required_without:phone',
             'phone' => 'nullable|digits_between:10,15|required_without:email',
             'date' => 'required|date',
@@ -44,4 +44,6 @@ class CateringController extends Controller
 
         return redirect()->back()->with('success', 'Your query has been submitted successfully!');
     }
+
+   
 }

@@ -101,43 +101,82 @@ class AuthController extends Controller
 
         session()->forget('register_data');
 
-        return redirect()->route('login')
+        return redirect()->route('user.login')
             ->with('register-msg', 'Thank you ' . $data['name'] . ' for registration');
     }
 
-    public function login(Request $request)
-    {
-        $request->validate([
-            'login' => 'required',
-            'password' => 'required|min:6',
-        ]);
 
-        $user = Registration::where('email', $request->login)
-                    ->orWhere('mobile', $request->login)
-                    ->first();
+// ---------------------------------------------------
+    //   public function login(Request $request)
+    //   {
+        
+    //     auth()->login($user, $request->remember);
+    //    return redirect()->intended(route('menu'));
+    //   }
 
-        if (!$user) {
-            return back()->withErrors([
-                'login_error' => 'Account does not exist'
-            ])->withInput();
-        }
+// --------------------------------------------
 
-        if (!Hash::check($request->password, $user->password)) {
-            return back()->withErrors([
-                'login_error' => 'Invalid password'
-            ])->withInput();
-        }
+public function login(Request $request)  
+{
+    $request->validate([
+        'login' => 'required',
+        'password' => 'required|min:6',
+    ]);
 
-        auth()->login($user, $request->remember);
+    $user = Registration::where('email', $request->login)
+                ->orWhere('mobile', $request->login)
+                ->first();
 
-        return redirect()->intended(route('menu'));
+    if (!$user) {
+        return back()->withErrors([
+            'login_error' => 'Account does not exist'
+        ])->withInput();
     }
+
+    if (!Hash::check($request->password, $user->password)) {
+        return back()->withErrors([
+            'login_error' => 'Invalid password'
+        ])->withInput();
+    }
+
+    auth()->login($user, $request->remember);
+
+    return redirect()->intended(route('menu'));
+}
+
+    // public function login(Request $request)  
+    // {
+    //     $request->validate([
+    //         'login' => 'required',
+    //         'password' => 'required|min:6',
+    //     ]);
+
+    //     $user = Registration::where('email', $request->login)
+    //                 ->orWhere('mobile', $request->login)
+    //                 ->first();
+
+    //     if (!$user) {
+    //         return back()->withErrors([
+    //             'login_error' => 'Account does not exist'
+    //         ])->withInput();
+    //     }
+
+    //     if (!Hash::check($request->password, $user->password)) {
+    //         return back()->withErrors([
+    //             'login_error' => 'Invalid password'
+    //         ])->withInput();
+    //     }
+
+    //     auth()->login($user, $request->remember);
+
+    //     return redirect()->intended(route('menu'));
+    // }
 
     // ===== FORGOT PASSWORD FLOW =====
 
     public function forgotPasswordForm()
     {
-        return view('login');
+        return view('Vegbowl.login');
     }
 
     // STEP 1: Check if email exists
@@ -155,7 +194,7 @@ class AuthController extends Controller
         session(['forgot_email' => $request->email]);
 
         // Show new password form
-        return redirect()->route('login')->with('showNewPassword', true);
+        return redirect()->route('user.login')->with('showNewPassword', true);
     }
 
     // STEP 2: Validate password and send OTP
@@ -168,7 +207,7 @@ class AuthController extends Controller
         $email = session('forgot_email');
 
         if (!$email) {
-            return redirect()->route('login')->with('error', 'Session expired. Please try again.');
+            return redirect()->route('user.login')->with('error', 'Session expired. Please try again.');
         }
 
         // Generate OTP
@@ -186,11 +225,11 @@ class AuthController extends Controller
             Mail::to($email)->send(new SendOtpMail($otp));
         } catch (\Exception $e) {
             \Log::error('Failed to send OTP: ' . $e->getMessage());
-            return redirect()->route('login')->with('error', 'Failed to send OTP. Please try again.');
+            return redirect()->route('user.login')->with('error', 'Failed to send OTP. Please try again.');
         }
 
         // Show OTP form
-        return redirect()->route('login')->with('showOtp', true);
+        return redirect()->route('user.login')->with('showOtp', true);
     }
 
     // STEP 3: Verify OTP and update password
@@ -205,19 +244,19 @@ class AuthController extends Controller
 
         // Check if session data exists
         if (!$email || !$storedOtp || !$newPassword) {
-            return redirect()->route('login')->with('error', 'Session expired. Please start over.');
+            return redirect()->route('user.login')->with('error', 'Session expired. Please start over.');
         }
 
-        // Check OTP attempts (max 3)
+        // Check OTP attempts (max 3)user.
         if ($attempts >= 3) {
             session()->forget(['forgot_otp', 'forgot_email', 'forgot_new_password', 'otp_attempts']);
-            return redirect()->route('login')->with('error', 'Too many OTP attempts. Please start over.');
+            return redirect()->route('user.login')->with('error', 'Too many OTP attempts. Please start over.');
         }
 
         // Verify OTP
         if ((int)$request->otp !== (int)$storedOtp) {
             session(['otp_attempts' => $attempts + 1]);
-            return redirect()->route('login')
+            return redirect()->route('user.login')
                 ->with('showOtp', true)
                 ->with('error', 'Invalid OTP. Attempt ' . ($attempts + 1) . ' of 3.');
         }
@@ -227,7 +266,7 @@ class AuthController extends Controller
 
         if (!$user) {
             session()->forget(['forgot_otp', 'forgot_email', 'forgot_new_password', 'otp_attempts']);
-            return redirect()->route('login')->with('error', 'User not found.');
+            return redirect()->route('user.login')->with('error', 'User not found.');
         }
 
         // Update password
@@ -236,6 +275,6 @@ class AuthController extends Controller
         // Clear session data
         session()->forget(['forgot_otp', 'forgot_email', 'forgot_new_password', 'otp_attempts']);
 
-        return redirect()->route('login')->with('password-success', 'Password changed successfully. Please login with your new password.');
+        return redirect()->route('user.login')->with('password-success', 'Password changed successfully. Please login with your new password.');
     }
 }

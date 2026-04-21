@@ -1,5 +1,7 @@
 @extends('Layouts.app')
 @section('title','Vegbowl |Menu')
+
+
 @section('content')
 <link rel="stylesheet" href="{{asset('css/menu.css')}}">
     <section class="food-menu-section">
@@ -47,50 +49,18 @@
             <!-- MENU CARDS -->
             <section class="menu-section">
                 <div class="container">
-                    <div class="menu-grid">
-
-                        <!-- CARD -->
-                        <div class="menu-card">
-                            <h4>Curries</h4>
-                            <img src="img/curry.jpg" alt="">
-                            <button>Paneer Butter Masala</button>
-                            <button class="active">Chole Batane</button>
-                            <button>Mixed Veg Curry</button>
-                        </div>
-
-                        <div class="menu-card">
-                            <h4>Liquid Items</h4>
-                            <img src="img/sambar.jpeg" alt="">
-                            <button>Sambar</button>
-                            <button>Charu</button>
-                            <button class="active">Rasam</button>
-                        </div>
-
-                        <div class="menu-card">
-                            <h4>Dal</h4>
-                            <img src="img/dal.jpg" alt="">
-                            <button class="active">Dal Tadka</button>
-                            <button>Pappu Tomata</button>
-                            <button>Mudha Pappu</button>
-                        </div>
-
-                        <div class="menu-card">
-                            <h4>Fry</h4>
-                            <img src="img/fry.jpg" alt="">
-                            <button>Potato Fry</button>
-                            <button class="active">Paneer Fry</button>
-                            <button>Bhindi Fry</button>
-                        </div>
-
-                        <div class="menu-card">
-                            <h4>Pickles</h4>
-                            <img src="img/about3.jpeg" alt="">
-                            <button>Mango</button>
-                            <button>Magaya</button>
-                            <button class="active">Tomato</button>
-                        </div>
-
-                    </div>
+                     <div class="menu-grid">
+                     @foreach($categories as $category)
+                    <div class="menu-card">
+                    <h4>{{ $category->name }}</h4>
+                   <!-- <img src="{{ asset($category->image) }}" alt="{{ $category->name }}"> -->
+                    <img src="{{ asset('storage/' . $category->image) }}" alt="{{ $category->name }}">
+                    @foreach($category->items as $item)
+                    <button>{{ $item->name }}</button>
+                   @endforeach
+              </div>
+        @endforeach
+    </div>
                 </div>
             </section>
 
@@ -104,13 +74,13 @@
 
                 <!-- DAYS -->
                 <div class="day-tabs">
-                    <button>Sun</button>
+                    
                     <button class="active">Mon</button>
                     <button>Tue</button>
                     <button>Wed</button>
                     <button>Thu</button>
                     <button>Fri</button>
-                    <button>Sat</button>
+                 
                 </div>
 
                 <div class="line"></div>
@@ -154,9 +124,10 @@
         document.addEventListener("DOMContentLoaded", function () {
             /* ================= DATA STRUCTURE ================= */
             // key: "Week X", value: { "Day": { category: "selectedItem", ... } }
-            let menuState = JSON.parse(localStorage.getItem('vegBowlMenuV3')) || {
-                "1st Week": { "Sun": {}, "Mon": {}, "Tue": {}, "Wed": {}, "Thu": {}, "Fri": {}, "Sat": {} }
-            };
+           let menuState = JSON.parse(localStorage.getItem('vegBowlMenuV3')) || {
+    "1st Week": { "Mon": {}, "Tue": {}, "Wed": {}, "Thu": {}, "Fri": {} }
+};
+
 
             function saveToStorage() {
                 localStorage.setItem('vegBowlMenuV3', JSON.stringify(menuState));
@@ -194,7 +165,15 @@
                 if (isNaN(startDate.getTime())) return null;
 
                 const weekNum = parseInt(weekStr) || 1;
-                const daysMap = { "Sun": 0, "Mon": 1, "Tue": 2, "Wed": 3, "Thu": 4, "Fri": 5, "Sat": 6 };
+                 const daysMap = { "Sun": 0, "Mon": 1, "Tue": 2, "Wed": 3, "Thu": 4, "Fri": 5, "Sat": 6 };
+//                 const daysMap = {
+//     "Mon": 0,
+//     "Tue": 1,
+//     "Wed": 2,
+//     "Thu": 3,
+//     "Fri": 4
+// };
+
                 const targetDayIndex = daysMap[dayStr];
 
                 const startDayIndex = startDate.getDay();
@@ -205,6 +184,33 @@
                 resultDate.setDate(startDate.getDate() + dayOffset + weekOffset);
                 return resultDate;
             }
+// function getCalculatedDate(weekStr, dayStr) {
+//     const startDate = new Date(dateInput.value);
+//     if (isNaN(startDate.getTime())) return null;
+
+//     // Extract week number (1st → 1, 2nd → 2, etc.)
+//     const weekNum = parseInt(weekStr) || 1;
+
+//     // Mon–Fri index
+//     const daysMap = {
+//         "Mon": 0,
+//         "Tue": 1,
+//         "Wed": 2,
+//         "Thu": 3,
+//         "Fri": 4
+//     };
+
+//     const dayOffset = daysMap[dayStr] ?? 0;
+
+//     // (week - 1) * 7 + weekday offset
+//     const totalOffset = ((weekNum - 1) * 7) + dayOffset;
+
+//     const resultDate = new Date(startDate);
+//     resultDate.setDate(startDate.getDate() + totalOffset);
+
+//     return resultDate;
+// }
+
 
             function updateDayTabDates() {
                 const week = getCurrentWeek();
@@ -366,6 +372,8 @@
                     const weekKey = `${newWeekNum}${suffix} Week`;
                     if (!menuState[weekKey]) {
                         menuState[weekKey] = { "Sun": {}, "Mon": {}, "Tue": {}, "Wed": {}, "Thu": {}, "Fri": {}, "Sat": {} };
+                        // menuState[weekKey] = { "Mon": {}, "Tue": {}, "Wed": {}, "Thu": {}, "Fri": {} };
+
                         saveToStorage();
                     }
                     return;
@@ -397,15 +405,23 @@
 
                         buttons.forEach(b => b.classList.remove('active'));
                         btn.classList.add('active');
+// Ensure week exists (Mon–Fri only)
+if (!menuState[week]) {
+    menuState[week] = { "sun":{}, "Mon": {}, "Tue": {}, "Wed": {}, "Thu": {}, "Fri": {}, "Sat": {} };
+}
 
-                        if (!menuState[week]) menuState[week] = { "Sun": {}, "Mon": {}, "Tue": {}, "Wed": {}, "Thu": {}, "Fri": {}, "Sat": {} };
-                        if (!menuState[week][day]) menuState[week][day] = {};
+// Ensure day exists
+if (!menuState[week][day]) {
+    menuState[week][day] = {};
+}
 
-                        menuState[week][day][category] = btn.innerText.trim();
-                        // Also store the date for this day
-                        if (dateStr) {
-                            menuState[week][day]["_date"] = dateStr;
-                        }
+// Save selection
+menuState[week][day][category] = btn.innerText.trim();
+
+// Save date if available
+if (dateStr) {
+    menuState[week][day]["_date"] = dateStr;
+}
 
                         saveToStorage();
                         validateCard(card);
@@ -435,12 +451,47 @@
             });
 
             // Navigation arrows
-            const prevBtn = document.getElementById("prev-day");
-            const nextBtn = document.getElementById("next-day");
-            const scrollAmount = 80;
+            // const prevBtn = document.getElementById("prev-day");
+            // const nextBtn = document.getElementById("next-day");
+            // const scrollAmount = 80;
 
-            if (prevBtn) prevBtn.addEventListener("click", () => dayTabs.scrollBy({ left: -scrollAmount, behavior: "smooth" }));
-            if (nextBtn) nextBtn.addEventListener("click", () => dayTabs.scrollBy({ left: scrollAmount, behavior: "smooth" }));
+            // if (prevBtn) prevBtn.addEventListener("click", () => dayTabs.scrollBy({ left: -scrollAmount, behavior: "smooth" }));
+            // if (nextBtn) nextBtn.addEventListener("click", () => dayTabs.scrollBy({ left: scrollAmount, behavior: "smooth" }));
+
+            const prevBtn = document.getElementById("prev-day");
+const nextBtn = document.getElementById("next-day");
+
+function moveDay(direction) {
+    const buttons = Array.from(dayButtons);
+    let currentIndex = buttons.findIndex(b => b.classList.contains("active"));
+
+    if (currentIndex === -1) return;
+
+    let nextIndex = currentIndex + direction;
+
+    while (
+        nextIndex >= 0 &&
+        nextIndex < buttons.length &&
+        buttons[nextIndex].disabled
+    ) {
+        nextIndex += direction;
+    }
+
+    if (nextIndex >= 0 && nextIndex < buttons.length) {
+        buttons.forEach(b => b.classList.remove("active"));
+        buttons[nextIndex].classList.add("active");
+        restoreSelections();
+    }
+}
+
+if (prevBtn) {
+    prevBtn.addEventListener("click", () => moveDay(-1));
+}
+
+if (nextBtn) {
+    nextBtn.addEventListener("click", () => moveDay(1));
+}
+
 
             /* ================= INITIAL RESTORE ================= */
             restoreSelections();

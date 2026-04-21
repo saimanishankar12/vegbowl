@@ -106,9 +106,17 @@
             </p>
 
             <div class="d-flex justify-content-center gap-4 mt-4 flex-wrap">
-                <div class="contact-btn"><i class="fa fa-phone"></i> +91 91234 56789</div>
-                <div class="contact-btn"><i class="fa fa-envelope"></i> info@vegbowl.com</div>
-            </div>
+                <!-- <div class="contact-btn"><i class="fa fa-phone"></i> +91 91234 56789</div> -->
+                 <a href="tel:+919123456789" class="contact-btn" style="text-decoration:none;color:black;">
+                 <i class="fa fa-phone"></i> +91 91234 56789
+                 </a>
+
+                <!-- <div class="contact-btn"> -->
+                    <!-- <i class="fa fa-envelope"></i> info@vegbowl.com</div> -->
+                     <a href="mailto:info@vegbowl.com" class="contact-btn" style="text-decoration:none;color:black;">
+                     <i class="fa fa-envelope"></i> info@vegbowl.com
+                     </a>
+            <!-- </div> -->
         </div>
     </section>
 

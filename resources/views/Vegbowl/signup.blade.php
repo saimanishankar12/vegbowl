@@ -39,7 +39,7 @@
                 <button type="submit">Send OTP</button>
 
                 <p class="login">
-                    Already have an account? <a href="{{ route('login') }}">Login</a>
+                    Already have an account? <a href="{{ route('user.login') }}">Login</a>
                 </p>
             </form>
         @endif

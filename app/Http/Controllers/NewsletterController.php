@@ -36,12 +36,12 @@ class NewsletterController extends Controller
     }
 
     Newsletter::create([
-        'news_name'  => $request->news_name,
-        'news_email' => $email,
+        'name'  => $request->news_name,
+        'email' => $email,
         'phone' => $phone,
     ]);
 
-    return back()->with('success', "Thankyou! $request->name" );
+    return back()->with('success', "Thankyou! $request->news_name" );
 }
 
 }
